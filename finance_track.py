@@ -18,18 +18,25 @@ taxe_rate = (totalsumm / 100) * taxe
 if taxe == 0:
     print('Налог не требуется (ставка 0%)')
 
-kopilka1 = float(input('Введите сумму для накопления: '))
-while kopilka1 < 0:
-    print('Сумма должна быть больше 0')
-    kopilka1 = float(input('Введите сумму для накопления: '))
-kopilka2 = float(input('Введите сумму для накопления: '))
-while kopilka2 < 0:
-    print('Сумма должна быть больше 0')
-    kopilka2 = float(input('Введите сумму для накопления: '))
-kopilka3 = float(input('Введите сумму для накопления: '))
-while kopilka3 < 0:
-    print('Сумма должна быть больше 0')
-    kopilka3 = float(input('Введите сумму для накопления: '))
+savings_names = []
+savings_goals = []   
+savings_amounts = [] 
+count = int(input('Сколько копилок создаем? '))
+while count <= 0:
+    count = int(input('Введите положительное число: '))
+
+for _ in range(count):
+    savings_names.append(input('Введите название копилки:'))
+    savings_goals.append(float(input('Введите ту сумму которую хотите накопить:')))
+    savings_amounts.append(float(input('Введите сумму пополнения:')))
+
+
+for i in range(count):
+    percent = savings_amounts[i] / savings_goals[i] * 100
+    filled = int(percent // 5)
+    print('\nВаши копилки:')
+    print(f'{savings_names[i]}: {savings_amounts[i]} / {savings_goals[i]} ({percent:.1f}%) {("#" * filled + "." * (20 - filled))}')
+
 narashodi = float(input('Введите сумму для возможных трат: '))
 while narashodi < 0:
     print('Сумма должна быть больше 0')
@@ -37,12 +44,12 @@ while narashodi < 0:
 
 #дальше расчитываем то что мне нужно
 order1 = totalsumm / totalorders
-ostatoksumm = totalsumm - kopilka1 - kopilka2 - kopilka3 - narashodi - taxe_rate
+ostatoksumm = totalsumm - sum(savings_amounts) - narashodi - taxe_rate
 
 #оставшую сумму я планирую распределять пополам на 2 счета
 
 kolvoschetov = int(input('Введите количество оставшихся счетов на которые планируете откладывать: '))
-while kolvoschetov < 0:
+while kolvoschetov <= 0:
     print('Количество счетов должно быть больше 0')
     kolvoschetov = int(input('Введите количество оставшихся счетов на которые планируете откладывать: '))
 nakopleniya = ostatoksumm / kolvoschetov
